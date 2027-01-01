@@ -81,7 +81,7 @@ Gemini's app, Perplexity, Grok, Le Chat and any other MCP client: the steps are 
 Every tool is read-only and says so (`readOnlyHint`):
 
 - This week: `get_turn`, `get_radar`, `get_board`, `get_calendar`
-- One player: `get_actor`, `get_actor_control`, `get_actor_capital`, `get_actor_status`, `get_actor_relations`, `get_actor_moves`, `get_venue_listings`, `get_company_events`, `get_company_metrics`
+- One player: `get_due_diligence` (the whole check in one answer), `get_actor`, `get_actor_control`, `get_actor_capital`, `get_actor_status`, `get_actor_relations`, `get_actor_moves`, `get_venue_listings`, `get_company_events`, `get_company_metrics`
 - Registers and checks: `get_register` (the lists regulators, registries and contracts keep, in full), `check_license` (a company in the registers of the EU, Korea and Japan), `check_address` (OFAC's list and, for a token contract, who can change its code)
 - Players and scopes: `search_entities`, `list_actors`, `compare`, `list_recent_events`, `get_scope`, `get_scope_metrics`, `list_scopes`
 - Landscape: `get_landscape`, `get_landscape_brief`, `list_landscape_events`, `list_narratives`, `get_narrative`
