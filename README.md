@@ -1,28 +1,30 @@
 # X-RAY for agents
 
-[X-RAY](https://x-ray.me) is Web3 with the fog of war lifted. It reads the market as a board: 3,000+ protocols, companies, exchanges, funds, chains and DAOs, each with who controls it (token upgrade and owner keys, DAO quorum and timelock, multisigs), where its capital sits (treasury, lending markets, liquidity, holders), where it stands with regulators (MiCA, OFAC, SEC, Japan FSA, Korea FIU, UK Companies House), who it is tied to, and what changed on the board this turn (seven days). Every fact names its source; what no source states is reported as not read, never as zero.
+[X-RAY](https://x-ray.me) answers questions about crypto and Web3 companies, protocols, exchanges, funds, DAOs and blockchains from public sources, and names the source of every fact: who controls a protocol or a token, whether an exchange is licensed or sanctioned, where a project's money sits, who it is tied to and what changed in crypto this week.
 
-Built during the Colosseum Crypto World's Fair hackathon (October 2026) as the distribution layer for agents: the server is listed in the official MCP Registry as `me.x-ray/mcp`.
+It reads regulators' registers (ESMA's MiCA file, OFAC, SEC, Japan FSA, Korea FIU, UK Companies House), the chains themselves (admin keys, multisigs, governance, treasuries) and market data (DefiLlama, CoinMarketCap, L2BEAT and more) for about 3,500 organisations. What no source states is answered as not read, never as zero.
 
-This repository holds everything an agent platform needs to connect to the X-RAY MCP server:
+This repository holds everything an agent platform needs to connect to the X-RAY MCP server, listed in the official MCP Registry as `me.x-ray/mcp`:
 
 | Path | What it is |
 |---|---|
 | `.mcp.json` | MCP server config (`https://mcp.x-ray.me`, Streamable HTTP, OAuth) |
 | `.claude-plugin/` | Claude Code plugin manifest and marketplace file |
-| `skills/x-ray/SKILL.md` | Agent skill with analysis recipes (what changed this week, due diligence by control, capital, status and relations, comparison, chain and sector state, narratives) |
+| `skills/x-ray/SKILL.md` | Agent skill with recipes: what changed this week, who controls a player, due diligence, a check of an address or a licence, a register in full, comparison, the state of a chain or a sector |
 | `gemini-extension.json`, `GEMINI.md` | Gemini CLI extension |
 | `registry/server.json` | Entry for the official MCP Registry |
-| `examples/x402-client/` | Pay-per-call test client (x402 v2, USDC on Base and Solana) |
+| `examples/x402-client/` | Pay-per-call client (x402 v2, USDC on Base and Solana) |
 | `docs/listing.md` | Listing texts for catalogs |
 
-All tools are read-only. X-RAY does not hold funds, execute trades or sign transactions.
+All tools are read-only. X-RAY holds no funds, executes no trades, signs no transactions, and gives no price forecast and no trading or investment advice.
 
 ## Connect
 
-Server URL for every client: **`https://mcp.x-ray.me`**. Sign-in is OAuth; no API keys.
+Server URL for every client: **`https://mcp.x-ray.me`**. Sign-in is OAuth with an e-mail and a code; no API keys.
 
-**Claude (web and desktop):** Settings → Connectors → Add custom connector → paste the URL → Connect.
+**ChatGPT:** open [X-RAY's page in the plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6b22569e859c81918cbcdc16e173147f), press Install plugin, then Connect.
+
+**Claude (web and desktop):** open [X-RAY's page in the connector directory](https://claude.ai/directory/connectors/x-ray) and press Connect. By its address: Customize → Connectors → Add custom connector → paste the URL.
 
 **Claude Code:**
 ```bash
@@ -60,33 +62,35 @@ url = "https://mcp.x-ray.me"
 gemini extensions install https://github.com/xrayme1337/x-ray-agent-kit
 ```
 
-**ChatGPT:** developer mode → create a connector with the same URL.
-
 **Agent skill only** (any agent that reads `skills/*/SKILL.md`):
 ```bash
 npx skills add xrayme1337/x-ray-agent-kit
 ```
 
+Gemini's app, Perplexity, Grok, Le Chat and any other MCP client: the steps are at https://x-ray.me/docs/connect. An agent that sets itself up can read https://x-ray.me/get-started.md.
+
 ## Access
 
-A free X-RAY account includes a 25-call trial. After the trial, tools return previews (lists cut to 3 rows, numbers hidden, `paywalled: true`); a subscription removes the limit: https://x-ray.me/pricing. `search_entities` is always free and is not counted.
-
-Agents without an account can pay per call in USDC (Base and Solana) through the separate x402 lane, `https://mcp.x-ray.me/x402/{tool}?{args}` (discovery: `https://mcp.x-ray.me/.well-known/x402`, `https://mcp.x-ray.me/openapi.json`): the first request answers `402` with the price, an [x402](https://x402.org) client pays and retries. A ready client with both networks is in [`examples/x402-client/`](examples/x402-client/); details, live prices, the paid-calls counter and the receiving addresses at https://x-ray.me/docs/pay-per-call.
+- **Without an account**, `search_entities`, `get_turn` and `get_actor_status` answer in Claude, Claude Code and ChatGPT. The other tools ask for X-RAY's sign-in the first time.
+- **With a free account**, every tool answers in full for the first week. After it the answers are previews: lists cut to 3 rows, numbers held back, `paywalled: true`. The three tools above stay whole.
+- **With a plan**, every answer is full: https://x-ray.me/pricing.
+- **Agents that pay per call** need no account: the same tools under the same names at `https://mcp.x-ray.me/x402/{tool}?{args}`, paid in USDC on Base or Solana over [x402](https://x402.org). The first request answers `402` with the price, the client pays and asks again. `search_entities` costs nothing there, so an agent can check that X-RAY knows a player before it pays. Live prices: https://mcp.x-ray.me/x402/_prices. Discovery: `https://mcp.x-ray.me/.well-known/x402` and `https://mcp.x-ray.me/openapi.json`. The first paid call step by step: https://x-ray.me/docs/x402-first-call; a ready client for both networks: [`examples/x402-client/`](examples/x402-client/).
 
 ## Tools
 
-29 read-only tools (server version 1.0.2, every tool with a title and `readOnlyHint`):
+Every tool is read-only and says so (`readOnlyHint`):
 
-- The board: `get_turn`, `get_radar`, `get_board`, `get_calendar`
+- This week: `get_turn`, `get_radar`, `get_board`, `get_calendar`
 - One player: `get_actor`, `get_actor_control`, `get_actor_capital`, `get_actor_status`, `get_actor_relations`, `get_actor_moves`, `get_venue_listings`, `get_company_events`, `get_company_metrics`
-- Actors and scopes: `search_entities`, `list_actors`, `compare`, `list_recent_events`, `get_scope`, `get_scope_metrics`, `list_scopes`
+- Registers and checks: `get_register` (the lists regulators, registries and contracts keep, in full), `check_license` (a company in the registers of the EU, Korea and Japan), `check_address` (OFAC's list and, for a token contract, who can change its code)
+- Players and scopes: `search_entities`, `list_actors`, `compare`, `list_recent_events`, `get_scope`, `get_scope_metrics`, `list_scopes`
 - Landscape: `get_landscape`, `get_landscape_brief`, `list_landscape_events`, `list_narratives`, `get_narrative`
 - Hiring: `search_vacancies`, `get_vacancy`, `hiring_stats`, `salary_stats`
 
-Every answer carries `source` (the X-RAY page with the same data); an unknown name returns `not found` with the three closest slugs. Full reference: https://x-ray.me/docs/mcp-capabilities; install snippets for every client: https://x-ray.me/docs/connect. The x402 lane serves the same 29 tools under the same names.
+Every answer carries `source`, the X-RAY page with the same data. An unknown name is answered as not found with the closest names, and a renamed player's old slug answers as the player that holds it now. What each tool takes and returns: https://x-ray.me/docs/mcp-capabilities.
 
 ## Links
 
-Site https://x-ray.me · Docs https://x-ray.me/docs · Connect guide https://x-ray.me/docs/connect · Pricing https://x-ray.me/pricing · Support hello@x-ray.me
+Site https://x-ray.me · Docs https://x-ray.me/docs · Connect https://x-ray.me/docs/connect · Pay per call https://x-ray.me/docs/pay-per-call · Pricing https://x-ray.me/pricing · Support hello@x-ray.me
 
-MIT License.
+First built at the Colosseum Crypto World's Fair hackathon, October 2026. MIT License.

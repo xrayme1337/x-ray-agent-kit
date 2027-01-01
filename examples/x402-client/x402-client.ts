@@ -7,7 +7,8 @@
  * prints what came back (status, settlement, the tool's JSON).
  *
  *   npm install
- *   npm run probe                              # no keys: show the 402 and the price list
+ *   npm run probe                              # no keys: show the 402 with its price
+ *   npm run probe -- --tool search_entities --args q=kraken   # the free search, no payment
  *   TEST_WALLET_EVM_KEY=0x... npm start -- --network base
  *   TEST_WALLET_SOLANA_KEY=... npm start -- --network solana
  *   npm start -- --network both --tool get_actor --args slug=jupiter
@@ -50,7 +51,8 @@ const url = `${BASE_URL}/${tool}?${args}`;
 const usd = (r: PaymentRequirements) => `$${(Number(r.amount) / 1e6).toFixed(6).replace(/0+$/, "").replace(/\.$/, "")}`;
 
 // ---- 1. Probe: the unpaid request -------------------------------------------
-async function probe(): Promise<void> {
+/** True when the call asks for a payment; a free tool (search_entities) answers at once. */
+async function probe(): Promise<boolean> {
   console.log(`GET ${url}  (no payment)`);
   const res = await fetch(url);
   console.log(`→ HTTP ${res.status}`);
@@ -62,13 +64,15 @@ async function probe(): Promise<void> {
       console.log(`  accepts: ${a.scheme} on ${a.network} — ${usd(a)} USDC → ${a.payTo} (timeout ${a.maxTimeoutSeconds}s)`);
     }
     if (req.extensions && "bazaar" in req.extensions) console.log("  extensions.bazaar: present (discoverable)");
-    return;
+    return true;
   }
-  const text = (await res.text()).slice(0, 300);
+  const text = (await res.text()).slice(0, 600);
+  if (res.ok) console.log("  free: this tool asks for no payment");
   if (res.status === 401 || res.status === 404) {
     console.log("  No 402 from this host: check X402_BASE (the lane answers 402 at https://mcp.x-ray.me/x402/{tool}).");
   }
   console.log(`  body: ${text}`);
+  return false;
 }
 
 // ---- 2. Pay on one network --------------------------------------------------
@@ -138,8 +142,8 @@ async function payOn(network: NetworkKey): Promise<void> {
 
 // ---- main -------------------------------------------------------------------
 (async () => {
-  await probe();
-  if (PROBE) return;
+  const asksPayment = await probe();
+  if (PROBE || !asksPayment) return;
   const targets: NetworkKey[] = networkArg === "both" ? ["base", "solana"] : [networkArg as NetworkKey];
   for (const n of targets) {
     if (!(n in NETWORKS)) {

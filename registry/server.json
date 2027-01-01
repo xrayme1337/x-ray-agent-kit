@@ -2,15 +2,13 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "me.x-ray/mcp",
   "title": "X-RAY",
-  "description": "Who controls each Web3 player, where its capital sits and what changed this turn.",
-  "version": "1.0.2",
+  "description": "Crypto research: who controls a protocol, who is licensed or sanctioned, what changed this week",
+  "version": "1.7.0",
   "websiteUrl": "https://x-ray.me/docs/mcp",
   "icons": [
     {
       "src": "https://x-ray.me/icon-512.png",
-      "sizes": [
-        "512x512"
-      ],
+      "sizes": ["512x512"],
       "mimeType": "image/png"
     }
   ],

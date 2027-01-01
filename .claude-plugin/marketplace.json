@@ -5,8 +5,8 @@
     "email": "hello@x-ray.me"
   },
   "metadata": {
-    "description": "X-RAY for Claude: who controls each Web3 player, where its capital sits and what changed this turn, as read-only MCP tools and analysis recipes",
-    "version": "1.0.0"
+    "description": "X-RAY for Claude: crypto and Web3 research with the source of every fact, as read-only MCP tools and recipes",
+    "version": "1.7.0"
   },
   "plugins": [
     {
@@ -15,8 +15,8 @@
         "source": "github",
         "repo": "xrayme1337/x-ray-agent-kit"
       },
-      "description": "Web3 with the fog of war lifted: who controls each protocol, exchange, fund and DAO, where its capital sits, how it stands with regulators and what changed this turn. Read-only X-RAY MCP server (OAuth, 29 tools) plus a skill with analysis recipes.",
-      "version": "1.0.0",
+      "description": "Crypto and Web3 research with the source of every fact: who controls a protocol or token, whether an exchange is licensed or sanctioned, where a project's money sits and what changed in crypto this week. The read-only X-RAY MCP server (OAuth) plus a skill with recipes.",
+      "version": "1.7.0",
       "author": {
         "name": "X-RAY"
       },
@@ -26,6 +26,9 @@
         "web3",
         "crypto",
         "defi",
+        "blockchain",
+        "regulation",
+        "sanctions",
         "due-diligence",
         "market-intelligence",
         "competitive-intelligence",
