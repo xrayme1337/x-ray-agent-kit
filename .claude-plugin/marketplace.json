@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "X-RAY for Claude: crypto and Web3 research with the source of every fact, as read-only MCP tools and recipes",
-    "version": "1.8.0"
+    "version": "1.9.0"
   },
   "plugins": [
     {
@@ -16,7 +16,7 @@
         "repo": "xrayme1337/x-ray-agent-kit"
       },
       "description": "Crypto and Web3 research with the source of every fact: who controls a protocol or token, whether an exchange is licensed or sanctioned, where a project's money sits and what changed in crypto this week. The read-only X-RAY MCP server (OAuth) plus a skill with recipes.",
-      "version": "1.8.0",
+      "version": "1.9.0",
       "author": {
         "name": "X-RAY"
       },
